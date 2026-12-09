@@ -1,0 +1,127 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #FFF8EC;
+  --color-cream-dark: #F7ECD6;
+  --color-turmeric: #E8A317;
+  --color-turmeric-dark: #C8880B;
+  --color-maroon: #6B1E2E;
+  --color-maroon-dark: #4F1420;
+  --color-leaf: #3F7D4E;
+  --color-leaf-light: #EAF4EC;
+  --color-ink: #2F1B12;
+  --color-ink-muted: #6C5245;
+
+  --font-serif: "Fraunces", Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FFF8EC;
+    color: #2F1B12;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    color: #6B1E2E;
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  70% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.28);
+    opacity: 0;
+  }
+}
+
+@keyframes waveform-bar {
+  0%, 100% {
+    transform: scaleY(0.3);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.24, 0, 0.38, 1) infinite;
+}
+
+.animate-waveform {
+  animation: waveform-bar 0.9s ease-in-out infinite;
+  transform-origin: center;
+}
+
+/* Custom range slider styling for warm kitchen theme */
+input[type="range"].andaaz-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 8px;
+  border-radius: 9999px;
+  background: #F0DFC0;
+  outline: none;
+}
+
+input[type="range"].andaaz-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #6B1E2E;
+  border: 3px solid #FFF8EC;
+  box-shadow: 0 2px 6px rgba(107, 30, 46, 0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].andaaz-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].andaaz-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #6B1E2E;
+  border: 3px solid #FFF8EC;
+  box-shadow: 0 2px 6px rgba(107, 30, 46, 0.3);
+  cursor: pointer;
+}
+
+/* Print-friendly recipe card styles */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+
+  body {
+    background: #FFFFFF !important;
+    color: #1F120C !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .print-card {
+    box-shadow: none !important;
+    border: 1px solid #D9C9B2 !important;
+    background: #FFFFFF !important;
+    padding: 16px !important;
+  }
+
+  .print-break-avoid {
+    break-inside: avoid;
+  }
+}
