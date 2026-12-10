@@ -17,7 +17,9 @@ import { Link, useParams } from 'react-router-dom';
 import { ErrorCard } from '../components/ErrorCard';
 import { KolamDivider } from '../components/KolamDivider';
 import { LoadingCard } from '../components/LoadingCard';
+import { RegionBadge } from '../components/RegionBadge';
 import { useAppState } from '../context/AppStateContext';
+import { DEFAULT_KONGU_TIP, KONGU_RECIPE_META } from '../data/konguHeritage';
 import { api } from '../lib/api';
 import { scaleIngredient } from '../lib/scale';
 import type { Recipe } from '../types/recipe';
@@ -39,7 +41,12 @@ export function RecipePage() {
   const [copiedLink, setCopiedLink] = useState(false);
 
   const [isPlayingAudio, setIsPlayingAudio] = useState(false);
+  const [checkedIngredients, setCheckedIngredients] = useState<Record<number, boolean>>({});
   const audioRef = useRef<HTMLAudioElement | null>(null);
+
+  const toggleIngredient = (idx: number) => {
+    setCheckedIngredients((prev) => ({ ...prev, [idx]: !prev[idx] }));
+  };
 
   const fetchRecipe = useCallback(async () => {
     if (!id) return;
@@ -159,6 +166,12 @@ export function RecipePage() {
     year: 'numeric',
   });
 
+  const konguMeta = KONGU_RECIPE_META[recipe.id];
+  const konguTipText = konguMeta?.konguTip ?? DEFAULT_KONGU_TIP;
+  const imageAlt = konguMeta
+    ? `${recipe.name} (${konguMeta.tamilName}) plated in a traditional kitchen`
+    : `${recipe.name} prepared with measured ingredients`;
+
   return (
     <div className="mx-auto max-w-3xl space-y-6 pb-10">
       {/* Main printable recipe card */}
@@ -167,7 +180,8 @@ export function RecipePage() {
         {recipe.photoUrl ? (
           <img
             src={recipe.photoUrl}
-            alt={recipe.name}
+            alt={imageAlt}
+            loading="lazy"
             className="h-56 w-full object-cover sm:h-64"
           />
         ) : (
@@ -192,10 +206,24 @@ export function RecipePage() {
         <div className="space-y-6 p-6 sm:p-8">
           {/* Recipe heading */}
           <div className="flex flex-wrap items-start justify-between gap-4">
-            <div>
+            <div className="space-y-1.5">
+              {konguMeta && (
+                <div className="pb-1">
+                  <RegionBadge region={konguMeta.region} tone={konguMeta.badgeTone} />
+                </div>
+              )}
               <h1 className="font-serif text-3xl font-bold text-[#6B1E2E] sm:text-4xl">
                 {recipe.name}
               </h1>
+              {konguMeta && (
+                <p
+                  lang="ta"
+                  className="text-base font-medium text-[var(--color-ink-muted)]"
+                  style={{ fontFamily: 'var(--font-tamil)' }}
+                >
+                  {konguMeta.tamilName}
+                </p>
+              )}
               <p className="mt-1 text-sm text-[#6C5245]">
                 Base recipe for {recipe.servings} servings · Scaled live to{' '}
                 <span className="font-semibold text-[#6B1E2E]">{servings} servings</span>
@@ -206,6 +234,11 @@ export function RecipePage() {
                   </span>
                 )}
               </p>
+              {konguMeta && (
+                <p className="pt-1 text-sm leading-relaxed text-[var(--color-ink)]">
+                  {konguMeta.regionNote}
+                </p>
+              )}
             </div>
           </div>
 
@@ -398,22 +431,54 @@ export function RecipePage() {
               </p>
             ) : (
               <ul className="divide-y divide-[#E8A317]/20 rounded-2xl border border-[#E8A317]/30 bg-[#FFF8EC]/40">
-                {scaledIngredients.map((item, idx) => (
-                  <li
-                    key={`${item.name}-${idx}`}
-                    className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3.5"
-                  >
-                    <div>
-                      <span className="font-semibold text-[#2F1B12]">{item.name}</span>{' '}
-                      <span className="text-sm italic text-[#6C5245]">
-                        (paati said: &ldquo;{item.originalPhrase}&rdquo;)
-                      </span>
-                    </div>
-                    <span className="rounded-xl bg-[#E8A317]/20 px-3 py-1 font-mono text-sm font-bold text-[#6B1E2E]">
-                      {item.displayAmount}
-                    </span>
-                  </li>
-                ))}
+                {scaledIngredients.map((item, idx) => {
+                  const isChecked = Boolean(checkedIngredients[idx]);
+                  return (
+                    <li
+                      key={`${item.name}-${idx}`}
+                      className={`transition-colors duration-200 ${
+                        isChecked ? 'bg-[var(--color-leaf-light)]/75' : ''
+                      }`}
+                    >
+                      <button
+                        type="button"
+                        onClick={() => toggleIngredient(idx)}
+                        aria-pressed={isChecked}
+                        className="flex w-full flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3.5 text-left focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[var(--color-turmeric)]"
+                      >
+                        <div className="flex items-baseline gap-2.5">
+                          <span
+                            aria-hidden="true"
+                            className={`no-print inline-flex h-4 w-4 shrink-0 items-center justify-center rounded border text-[10px] font-bold transition-colors ${
+                              isChecked
+                                ? 'border-[var(--color-leaf)] bg-[var(--color-leaf)] text-white'
+                                : 'border-[var(--color-maroon)]/40 bg-white'
+                            }`}
+                          >
+                            {isChecked ? '✓' : ''}
+                          </span>
+                          <div>
+                            <span
+                              className={`font-semibold transition-colors ${
+                                isChecked
+                                  ? 'text-[var(--color-ink-muted)] line-through'
+                                  : 'text-[#2F1B12]'
+                              }`}
+                            >
+                              {item.name}
+                            </span>{' '}
+                            <span className="text-sm italic text-[#6C5245]">
+                              (paati said: &ldquo;{item.originalPhrase}&rdquo;)
+                            </span>
+                          </div>
+                        </div>
+                        <span className="rounded-xl bg-[#E8A317]/20 px-3 py-1 font-mono text-sm font-bold text-[#6B1E2E]">
+                          {item.displayAmount}
+                        </span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </section>
@@ -446,6 +511,19 @@ export function RecipePage() {
               </ol>
             )}
           </section>
+
+          {/* Kongu tip callout box (included in print) */}
+          <aside
+            aria-label="Kongu tip"
+            className="kongu-tip-box print-break-avoid rounded-2xl border border-[var(--color-leaf)]/25 border-l-4 border-l-[var(--color-leaf)] bg-[var(--color-leaf-light)] p-4 text-[var(--color-ink)]"
+          >
+            <p className="font-serif text-sm font-bold text-[var(--color-maroon)]">
+              Kongu tip
+            </p>
+            <p className="mt-1 text-sm leading-relaxed text-[var(--color-ink)]">
+              {konguTipText}
+            </p>
+          </aside>
         </div>
       </article>
     </div>

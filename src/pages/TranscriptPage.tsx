@@ -138,7 +138,7 @@ export function TranscriptPage() {
             Transcript isn&apos;t ready yet
           </h2>
           <p className="mt-1.5 text-sm text-[#6C5245]">
-            Amazon Transcribe is still listening, or you can skip straight back to processing.
+            Audio transcription is still in progress, or you can skip straight back to processing.
           </p>
           <div className="mt-4 flex flex-wrap justify-center gap-3">
             <button

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#000000">
+  <!-- Original stylized singam (temple lion) silhouette -->
+  <path d="M56 14c-11 0-20 8-22 19-4 2-8 6-8 11 0 4 2 7 5 9l-5 19c-1 4 2 8 6 8h6v-8l4-10h12l4 10v8h8c4 0 6-4 5-8l-4-16c5-4 8-10 8-17 0-14-9-25-19-25zm-10 18a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm25 32c4 0 8-3 8-8s-4-8-7-8c-2 0-3 2-2 4 1 2 0 4-2 4h-4v8h7z" />
+  <rect x="22" y="84" width="56" height="6" rx="2" />
+</svg>

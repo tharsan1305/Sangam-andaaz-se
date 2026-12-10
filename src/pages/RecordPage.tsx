@@ -1,11 +1,11 @@
-import { ArrowLeft, CheckCircle2, FileAudio, Loader2, Sparkles, Upload } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, FileAudio, Loader2, Upload } from 'lucide-react';
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { AudioRecorder } from '../components/AudioRecorder';
 import { ErrorCard } from '../components/ErrorCard';
 import { KolamDivider } from '../components/KolamDivider';
 import { useAppState } from '../context/AppStateContext';
-import { api, IS_MOCK_MODE } from '../lib/api';
+import { api } from '../lib/api';
 
 const ACCEPTED_EXTENSIONS = ['.mp3', '.wav', '.m4a', '.webm'];
 
@@ -68,16 +68,6 @@ export function RecordPage() {
     setUploadedFile(file);
   };
 
-  const handleUseDemoSample = () => {
-    setFileError(null);
-    setSubmitError(null);
-    const demoBlob = new File(['demo-paati-sambar-audio'], 'paati-sambar-tamil.m4a', {
-      type: 'audio/mp4',
-    });
-    setInputMode('upload');
-    setUploadedFile(demoBlob);
-  };
-
   const submitAudio = async () => {
     if (!activeAudio) {
       setSubmitError('Please record Paati’s voice or upload an audio file first.');
@@ -137,17 +127,6 @@ export function RecordPage() {
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
           <span>Home</span>
         </Link>
-
-        {IS_MOCK_MODE && (
-          <button
-            type="button"
-            onClick={handleUseDemoSample}
-            className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full border border-[#E8A317] bg-[#FFF8EC] px-3.5 py-1.5 text-xs font-semibold text-[#6B1E2E] shadow-xs transition hover:bg-[#E8A317]/20 focus:outline-none focus:ring-2 focus:ring-[#E8A317]"
-          >
-            <Sparkles className="h-3.5 w-3.5 text-[#E8A317]" aria-hidden="true" />
-            <span>Load sample Tamil audio</span>
-          </button>
-        )}
       </div>
 
       <div className="space-y-2">
@@ -318,7 +297,7 @@ export function RecordPage() {
           <p className="text-center text-xs text-[#6C5245]">
             {inputMode === 'record'
               ? 'Record and stop a voice clip above to enable "Make recipe".'
-              : 'Select an audio file above (or load sample audio) to enable "Make recipe".'}
+              : 'Select an audio file above to enable "Make recipe".'}
           </p>
         )}
       </form>

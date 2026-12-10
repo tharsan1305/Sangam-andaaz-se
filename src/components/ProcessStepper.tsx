@@ -17,17 +17,17 @@ const STEPS: StepDefinition[] = [
   },
   {
     id: 'transcribing',
-    label: 'Listening to paati (Amazon Transcribe)',
+    label: 'Listening to paati',
     subtitle: 'Capturing Tamil & Tanglish phrases',
   },
   {
     id: 'understanding',
-    label: 'Understanding the recipe (Amazon Bedrock)',
+    label: 'Understanding the recipe',
     subtitle: 'Extracting ingredients, steps & cooking cues',
   },
   {
     id: 'converting',
-    label: 'Converting "oru kai" to grams (Strands Agent)',
+    label: 'Converting "oru kai" to grams',
     subtitle: 'Turning andaaz estimates into exact measurements',
   },
   {

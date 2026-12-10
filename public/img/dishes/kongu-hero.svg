@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" fill="none">
+  <defs>
+    <radialGradient id="glow" cx="50%" cy="45%" r="55%">
+      <stop offset="0%" stop-color="#E8A317" stop-opacity="0.38" />
+      <stop offset="60%" stop-color="#7A1F1F" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#3B2316" stop-opacity="0.95" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="720" fill="#3B2316" />
+  <rect width="1200" height="720" fill="url(#glow)" />
+  <!-- Brass plate & clay pot silhouette -->
+  <ellipse cx="600" cy="480" rx="280" ry="70" fill="#C9A227" opacity="0.28" />
+  <path d="M400 390 C400 500 800 500 800 390 L765 315 H435 Z" fill="#5B1515" stroke="#E8A317" stroke-width="4" />
+  <ellipse cx="600" cy="315" rx="165" ry="34" fill="#7A1F1F" stroke="#E8A317" stroke-width="4" />
+  <ellipse cx="600" cy="315" rx="125" ry="22" fill="#E8A317" opacity="0.7" />
+  <!-- Steam wisps -->
+  <path d="M540 250 C520 210 560 180 540 140" stroke="#FFF8EE" stroke-width="4" stroke-linecap="round" opacity="0.45" />
+  <path d="M600 240 C580 195 620 165 600 120" stroke="#FFF8EE" stroke-width="4" stroke-linecap="round" opacity="0.55" />
+  <path d="M660 250 C640 210 680 180 660 140" stroke="#FFF8EE" stroke-width="4" stroke-linecap="round" opacity="0.45" />
+  <!-- Curry leaves & spice accents -->
+  <ellipse cx="320" cy="520" rx="46" ry="18" transform="rotate(-18 320 520)" fill="#2E6B3A" opacity="0.85" />
+  <ellipse cx="890" cy="510" rx="52" ry="20" transform="rotate(15 890 510)" fill="#2E6B3A" opacity="0.85" />
+</svg>

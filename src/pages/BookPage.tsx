@@ -1,10 +1,12 @@
-import { ArrowRight, BookOpen, Calendar, Mic, UtensilsCrossed } from 'lucide-react';
+import { BookOpen, Mic } from 'lucide-react';
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ErrorCard } from '../components/ErrorCard';
 import { KolamDivider } from '../components/KolamDivider';
+import { KonguRecipeCard } from '../components/KonguRecipeCard';
 import { LoadingCard } from '../components/LoadingCard';
 import { useAppState } from '../context/AppStateContext';
+import { KONGU_RECIPE_META } from '../data/konguHeritage';
 import { api } from '../lib/api';
 import type { Recipe } from '../types/recipe';
 
@@ -96,57 +98,13 @@ export function BookPage() {
 
       {!loading && !error && recipes.length > 0 && (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {recipes.map((recipe) => {
-            const formattedDate = new Date(recipe.createdAt).toLocaleDateString(undefined, {
-              month: 'short',
-              day: 'numeric',
-              year: 'numeric',
-            });
-
-            return (
-              <Link
-                key={recipe.id}
-                to={`/recipe/${encodeURIComponent(recipe.id)}`}
-                className="group flex flex-col overflow-hidden rounded-3xl border border-[#E8A317]/35 bg-white shadow-sm transition hover:-translate-y-0.5 hover:border-[#6B1E2E]/40 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-[#E8A317]"
-              >
-                {recipe.photoUrl ? (
-                  <img
-                    src={recipe.photoUrl}
-                    alt={recipe.name}
-                    className="h-40 w-full object-cover"
-                  />
-                ) : (
-                  <div className="flex h-36 items-center justify-center bg-gradient-to-br from-[#F7ECD6] via-[#FFF8EC] to-[#E8A317]/25">
-                    <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-[#6B1E2E] text-[#E8A317] shadow-sm transition group-hover:scale-105">
-                      <UtensilsCrossed className="h-7 w-7" aria-hidden="true" />
-                    </div>
-                  </div>
-                )}
-
-                <div className="flex flex-1 flex-col justify-between p-5">
-                  <div>
-                    <h2 className="font-serif text-xl font-bold text-[#6B1E2E] group-hover:underline">
-                      {recipe.name}
-                    </h2>
-                    <p className="mt-1 text-xs text-[#6C5245]">
-                      {recipe.ingredients.length} ingredients · {recipe.servings} servings
-                    </p>
-                  </div>
-
-                  <div className="mt-4 flex items-center justify-between border-t border-[#E8A317]/20 pt-3 text-xs font-medium text-[#6C5245]">
-                    <span className="inline-flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-[#E8A317]" aria-hidden="true" />
-                      {formattedDate}
-                    </span>
-                    <span className="inline-flex items-center gap-1 font-semibold text-[#6B1E2E]">
-                      Open
-                      <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
-                    </span>
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+          {recipes.map((recipe) => (
+            <KonguRecipeCard
+              key={recipe.id}
+              recipe={recipe}
+              meta={KONGU_RECIPE_META[recipe.id]}
+            />
+          ))}
         </div>
       )}
     </div>

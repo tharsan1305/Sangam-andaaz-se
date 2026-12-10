@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" fill="none">
+  <rect width="800" height="520" fill="#3B2316" />
+  <ellipse cx="400" cy="310" rx="260" ry="110" fill="#2E6B3A" opacity="0.9" />
+  <!-- Brass bowl of Sakkarai Pongal -->
+  <path d="M270 250 C270 350 530 350 530 250 Z" fill="#C9A227" />
+  <ellipse cx="400" cy="250" rx="130" ry="38" fill="#E8A317" />
+  <ellipse cx="400" cy="246" rx="108" ry="26" fill="#7A1F1F" opacity="0.8" />
+  <circle cx="370" cy="244" r="9" fill="#FFF8EE" />
+  <circle cx="425" cy="250" r="8" fill="#FFF8EE" />
+  <circle cx="400" cy="238" r="7" fill="#FFF8EE" />
+</svg>

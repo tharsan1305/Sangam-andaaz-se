@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#000000">
+  <!-- Original stylized peacock (mayil) silhouette -->
+  <path d="M62 20c-4 0-7 3-7 7 0 2 1 4 2 5l-9 14c-10-4-23-1-30 8-4 5-6 12-5 19h52c6 0 11-5 11-11 0-6-4-11-9-13l5-15c2 0 4-2 4-4 0-5-6-10-14-10zm-4 12a2.5 2.5 0 1 1 0-5 2.5 2.5 0 0 1 0 5z" />
+  <rect x="42" y="75" width="4" height="11" />
+  <rect x="54" y="75" width="4" height="11" />
+  <rect x="28" y="86" width="44" height="4" rx="2" />
+</svg>

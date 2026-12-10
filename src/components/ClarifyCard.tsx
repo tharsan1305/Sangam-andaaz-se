@@ -37,7 +37,7 @@ export function ClarifyCard({ clarification, onSubmit }: ClarifyCardProps) {
         </div>
         <div className="flex-1">
           <span className="inline-block rounded-full bg-[#E8A317]/20 px-2.5 py-0.5 text-xs font-semibold text-[#6B1E2E]">
-            Quick check from Strands Agent
+            Quick measurement check
           </span>
           <h2 id="clarify-heading" className="mt-2 font-serif text-xl font-bold text-[#6B1E2E]">
             {clarification.question}

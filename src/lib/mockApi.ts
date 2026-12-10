@@ -1,3 +1,4 @@
+import { KONGU_RECIPES } from '../data/konguHeritage';
 import type {
   ClarifyRequest,
   ClarifyResponse,
@@ -165,6 +166,11 @@ function buildSambarRecipe(
 
 // Seed default demo recipe for direct /recipe/demo-sambar visits
 mockRecipes.set('demo-sambar', buildSambarRecipe('demo-sambar', "Paati's Sambar", 4));
+
+// Seed Kongu & Kovil heritage recipes for direct /recipe/:id visits
+for (const konguRecipe of KONGU_RECIPES) {
+  mockRecipes.set(konguRecipe.id, konguRecipe);
+}
 
 export const mockApi = {
   async getUploadUrl(req: UploadUrlRequest): Promise<UploadUrlResponse> {

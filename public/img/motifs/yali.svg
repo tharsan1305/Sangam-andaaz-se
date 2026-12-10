@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="#000000">
+  <!-- Original stylized yali (mythical temple guardian) silhouette -->
+  <path d="M58 12c-12 0-21 9-22 21-6 1-11 6-11 12 0 5 3 9 8 10l-7 22h11l5-14h14l4 14h10l-5-20c7-4 11-11 11-20 0-14-8-25-18-25zm-12 18a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm-14 14c-3 0-5-2-5-4s2-4 5-4h4v8h-4z" />
+  <rect x="20" y="82" width="60" height="6" rx="2" />
+</svg>
